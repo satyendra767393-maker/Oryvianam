@@ -1,90 +1,220 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Oryvianam - Free Online Tools</title>
-<meta name="description" content="Oryvianam offers free online tools for PDF, images, text, QR codes and more.">
+<title>Oryvianam | Free Online Tools</title>
+<meta name="description" content="Oryvianam - Simple, useful and free online tools.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#0b1020;color:white}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #27304a}
-.logo{font-size:27px;font-weight:bold;color:#9c9cff}
-nav a{color:white;text-decoration:none;margin-left:18px}
-.hero{text-align:center;padding:85px 20px 55px}
-.hero h1{font-size:46px;margin-bottom:18px}
-.hero h1 span{color:#9999ff}
-.hero p{color:#b9c1d6;font-size:17px;line-height:1.7}
-.search{margin:30px auto;max-width:550px}
-.search input{width:100%;padding:17px;border-radius:12px;border:1px solid #465075;background:#171f36;color:white;font-size:16px}
-section{padding:35px 7%}
-section h2{margin-bottom:25px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
-.card{background:#151e34;border:1px solid #293654;border-radius:15px;padding:25px;transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#9999ff}
-.card h3{margin-bottom:10px;color:#aaaaff}
-.card p{color:#b9c1d6;font-size:14px;line-height:1.6}
-footer{text-align:center;padding:35px;color:#9ca6bd;border-top:1px solid #293654;margin-top:45px}
-@media(max-width:600px){
-.hero h1{font-size:34px}
-nav a{margin-left:8px;font-size:13px}
+:root{--purple:#51218b;--deep:#291044;--gold:#c49a43;--light:#f8f6fc}
+body{font-family:Arial,sans-serif;color:#21172e;background:#fff}
+header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee}
+.logo{display:flex;align-items:center;gap:11px;font-size:25px;font-weight:800;color:var(--deep)}
+.logo-o{width:43px;height:43px;border:3px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--purple);font-family:Georgia;font-size:29px;position:relative}
+.logo-o:after{content:"";position:absolute;width:49px;height:3px;background:var(--gold);transform:rotate(-40deg)}
+nav{display:flex;gap:26px;align-items:center}
+nav a{color:#443650;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+.hero{text-align:center;padding:85px 20px 65px;background:linear-gradient(135deg,#fff 35%,#f4edfc)}
+.tag{display:inline-block;border:1px solid #e3d3ae;color:#986d20;border-radius:30px;padding:8px 17px;font-size:12px;letter-spacing:1px}
+h1{font-family:Georgia,serif;font-size:52px;color:var(--deep);margin:23px 0 14px}
+h1 span{color:var(--gold)}
+.hero p{color:#71677b;font-size:16px;line-height:1.7}
+.search{max-width:590px;margin:30px auto 0;display:flex;background:white;padding:7px;border:1px solid #e5ddeb;border-radius:12px;box-shadow:0 8px 30px #28104412}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:13px;font-size:15px}
+.search button,.primary{background:var(--purple);color:white;border:0;padding:13px 23px;border-radius:8px;cursor:pointer}
+.section{padding:65px 7%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font:32px Georgia;color:var(--deep);margin-bottom:10px}
+.section-title p{color:#81778b;font-size:14px}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:38px}
+.category{border:1px solid #eee5f5;padding:19px 10px;border-radius:12px;text-align:center;background:#fff;cursor:pointer;color:#49335e}
+.category:hover,.category.active{border-color:var(--gold);background:#fbf8ff}
+.category .symbol{font-size:25px;margin-bottom:10px}
+.category strong{font-size:13px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tool{border:1px solid #eee8f2;border-radius:13px;padding:23px;background:white;transition:.2s}
+.tool:hover{transform:translateY(-4px);box-shadow:0 10px 28px #29104412;border-color:#d6c3eb}
+.tool .symbol{font-size:27px}
+.tool h3{font-size:17px;color:var(--deep);margin:13px 0 8px}
+.tool p{font-size:13px;color:#82798a;line-height:1.6}
+.tool button{margin-top:17px;background:#f3edfa;border:0;color:var(--purple);padding:10px 16px;border-radius:7px;cursor:pointer}
+.tool button:hover{background:var(--purple);color:white}
+.panel{display:none;margin:35px auto 0;max-width:650px;border:1px solid #e8dff0;border-radius:14px;padding:25px;background:#fcfaff}
+.panel h3{font:24px Georgia;color:var(--deep);margin-bottom:15px}
+.panel textarea,.panel input{width:100%;padding:13px;border:1px solid #ddd2e9;border-radius:8px;margin:8px 0;font:14px Arial}
+.panel button{margin:8px 5px 0 0}
+.output{margin-top:14px;color:var(--purple);font-weight:bold;white-space:pre-wrap}
+footer{background:var(--deep);color:#eee;padding:38px 7%;text-align:center}
+footer strong{color:#e6c47d;font:25px Georgia}
+footer p{font-size:13px;color:#c8bbd4;margin-top:12px}
+@media(max-width:750px){
+header{padding:0 5%;height:68px}
+nav{gap:12px}nav a{font-size:12px}
+.logo{font-size:20px}.logo-o{width:36px;height:36px;font-size:24px}
+.hero{padding:65px 17px 48px}
+h1{font-size:39px}
+.section{padding:48px 5%}
+.categories{grid-template-columns:repeat(2,1fr)}
+.tools{grid-template-columns:repeat(2,1fr);gap:11px}
+.tool{padding:16px}
 }
+@media(max-width:390px){nav a{font-size:11px}.tools{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">ORYVIANAM</div>
+<div class="logo"><div class="logo-o">O</div> ORYVIANAM</div>
 <nav>
-<a href="#">Home</a>
+<a href="#home">Home</a>
 <a href="#tools">Tools</a>
 <a href="#about">About</a>
 </nav>
 </header>
 
-<div class="hero">
-<h1>All Your Tools, <span>One Place.</span></h1>
-<p>Discover smart, simple and free online tools.<br>
-Everything you need, all in one platform.</p>
+<section class="hero" id="home">
+<div class="tag">✦ SMART TOOLS. SIMPLE SOLUTIONS. ✦</div>
+<h1>Everything You Need,<br><span>All in One Place.</span></h1>
+<p>Discover simple, useful and free online tools.<br>Make your digital work easier with Oryvianam.</p>
 <div class="search">
-<input type="search" id="search" placeholder="Search your favourite tools...">
-</div>
-</div>
-
-<section id="tools">
-<h2>Explore Our Tools</h2>
-<div class="grid" id="toolGrid">
-<div class="card"><h3>PDF Tools</h3><p>Manage and convert PDF files.</p></div>
-<div class="card"><h3>Image Tools</h3><p>Edit, resize and convert images.</p></div>
-<div class="card"><h3>Text Tools</h3><p>Useful text editing utilities.</p></div>
-<div class="card"><h3>QR Tools</h3><p>Create QR codes easily.</p></div>
-<div class="card"><h3>Developer Tools</h3><p>Helpful coding utilities.</p></div>
-<div class="card"><h3>Calculators</h3><p>Simple everyday calculations.</p></div>
-<div class="card"><h3>SEO Tools</h3><p>Useful website optimization tools.</p></div>
-<div class="card"><h3>Converters</h3><p>Convert different file formats.</p></div>
+<input id="search" placeholder="Search for a tool..." oninput="filterTools()">
+<button onclick="filterTools()">Search</button>
 </div>
 </section>
 
-<section id="about">
+<section class="section" id="tools">
+<div class="section-title">
+<h2>Explore Our Tools</h2>
+<p>Choose a category and get things done.</p>
+</div>
+
+<div class="categories">
+<div class="category active" onclick="showCategory('all',this)"><div class="symbol">✦</div><strong>All Tools</strong></div>
+<div class="category" onclick="showCategory('text',this)"><div class="symbol">📝</div><strong>Text Tools</strong></div>
+<div class="category" onclick="showCategory('calculator',this)"><div class="symbol">🔢</div><strong>Calculators</strong></div>
+<div class="category" onclick="showCategory('pdf',this)"><div class="symbol">📄</div><strong>PDF Tools</strong></div>
+<div class="category" onclick="showCategory('image',this)"><div class="symbol">🖼️</div><strong>Image Tools</strong></div>
+</div>
+
+<div class="tools" id="toolList">
+<div class="tool" data-category="text" data-name="word counter">
+<div class="symbol">📝</div><h3>Word Counter</h3>
+<p>Count words, characters and sentences in your text.</p>
+<button onclick="openTool('words')">Use Tool →</button>
+</div>
+<div class="tool" data-category="text" data-name="uppercase lowercase text converter">
+<div class="symbol">🔠</div><h3>Text Converter</h3>
+<p>Convert your text into uppercase or lowercase.</p>
+<button onclick="openTool('convert')">Use Tool →</button>
+</div>
+<div class="tool" data-category="text" data-name="remove extra spaces">
+<div class="symbol">↔️</div><h3>Remove Extra Spaces</h3>
+<p>Clean unwanted spaces from your text.</p>
+<button onclick="openTool('spaces')">Use Tool →</button>
+</div>
+<div class="tool" data-category="calculator" data-name="basic calculator">
+<div class="symbol">🔢</div><h3>Basic Calculator</h3>
+<p>Perform simple mathematical calculations.</p>
+<button onclick="openTool('calc')">Use Tool →</button>
+</div>
+<div class="tool" data-category="pdf" data-name="pdf tools">
+<div class="symbol">📄</div><h3>PDF Tools</h3>
+<p>PDF utilities are coming soon.</p>
+<button onclick="comingSoon()">Explore →</button>
+</div>
+<div class="tool" data-category="image" data-name="image tools">
+<div class="symbol">🖼️</div><h3>Image Tools</h3>
+<p>Image utilities are coming soon.</p>
+<button onclick="comingSoon()">Explore →</button>
+</div>
+</div>
+
+<div class="panel" id="panel">
+<h3 id="panelTitle">Tool</h3>
+<div id="panelBody"></div>
+<div class="output" id="output"></div>
+</div>
+</section>
+
+<section class="section" id="about" style="background:#faf8fc;text-align:center">
+<div class="section-title">
 <h2>About Oryvianam</h2>
-<p style="color:#b9c1d6;line-height:1.8">
-Oryvianam is an all-in-one online tools platform
-designed to make everyday digital tasks easier.
-</p>
+<p>A modern collection of useful online tools, designed to make everyday digital tasks easier.</p>
+</div>
 </section>
 
 <footer>
-<p>© 2026 Oryvianam. All Rights Reserved.</p>
-<p style="margin-top:10px">Tools for Everyone.</p>
+<strong>ORYVIANAM</strong>
+<p>Smart Tools. Simple Solutions.</p>
+<p>© 2026 Oryvianam. All rights reserved.</p>
 </footer>
 
 <script>
-const search=document.getElementById('search');
-search.addEventListener('input',()=>{
-document.querySelectorAll('.card').forEach(card=>{
-card.style.display=card.innerText.toLowerCase()
-.includes(search.value.toLowerCase())?'':'none';
+let currentCategory='all';
+
+function showCategory(cat,el){
+currentCategory=cat;
+document.querySelectorAll('.category').forEach(x=>x.classList.remove('active'));
+el.classList.add('active');
+filterTools();
+}
+function filterTools(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.tool').forEach(t=>{
+let matchCat=currentCategory==='all'||t.dataset.category===currentCategory;
+let matchText=t.dataset.name.includes(q)||t.innerText.toLowerCase().includes(q);
+t.style.display=matchCat&&matchText?'block':'none';
 });
-});
+}
+function openTool(type){
+let panel=document.getElementById('panel');
+let title=document.getElementById('panelTitle');
+let body=document.getElementById('panelBody');
+document.getElementById('output').innerText='';
+panel.style.display='block';
+if(type==='words'){
+title.innerText='Word Counter';
+body.innerHTML='<textarea id="txt" rows="6" placeholder="Type or paste your text..." oninput="countWords()"></textarea><p id="count">Words: 0 | Characters: 0 | Sentences: 0</p>';
+}else if(type==='convert'){
+title.innerText='Text Converter';
+body.innerHTML='<textarea id="txt" rows="5" placeholder="Enter your text..."></textarea><button class="primary" onclick="convertText(true)">UPPERCASE</button><button class="primary" onclick="convertText(false)">lowercase</button>';
+}else if(type==='spaces'){
+title.innerText='Remove Extra Spaces';
+body.innerHTML='<textarea id="txt" rows="5" placeholder="Enter your text..."></textarea><button class="primary" onclick="cleanSpaces()">Clean Text</button>';
+}else if(type==='calc'){
+title.innerText='Basic Calculator';
+body.innerHTML='<input id="calcInput" placeholder="Example: 25 * 4 + 10"><button class="primary" onclick="calculate()">Calculate</button>';
+}
+panel.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function countWords(){
+let s=document.getElementById('txt').value.trim();
+let words=s?s.split(/\s+/).length:0;
+let sentences=s?s.split(/[.!?]+/).filter(x=>x.trim()).length:0;
+document.getElementById('count').innerText='Words: '+words+' | Characters: '+document.getElementById('txt').value.length+' | Sentences: '+sentences;
+}
+function convertText(upper){
+let t=document.getElementById('txt').value;
+document.getElementById('output').innerText=upper?t.toUpperCase():t.toLowerCase();
+}
+function cleanSpaces(){
+document.getElementById('output').innerText=document.getElementById('txt').value.trim().replace(/\s+/g,' ');
+}
+function calculate(){
+let s=document.getElementById('calcInput').value;
+if(!/^[0-9+\-*/().\s]+$/.test(s)){document.getElementById('output').innerText='Please enter a valid calculation.';return;}
+try{
+let result=Function('"use strict";return ('+s+')')();
+document.getElementById('output').innerText=Number.isFinite(result)?'Result: '+result:'Invalid calculation';
+}catch(e){document.getElementById('output').innerText='Invalid calculation';}
+}
+function comingSoon(){
+alert('More tools are coming soon to Oryvianam!');
+}
 </script>
 </body>
 </html>
+
