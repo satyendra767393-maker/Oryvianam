@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oryvianam - Free Online Tools</title>
+<meta name="description" content="Oryvianam offers free online tools for PDF, images, text, QR codes and more.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#0b1020;color:white}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #27304a}
+.logo{font-size:27px;font-weight:bold;color:#9c9cff}
+nav a{color:white;text-decoration:none;margin-left:18px}
+.hero{text-align:center;padding:85px 20px 55px}
+.hero h1{font-size:46px;margin-bottom:18px}
+.hero h1 span{color:#9999ff}
+.hero p{color:#b9c1d6;font-size:17px;line-height:1.7}
+.search{margin:30px auto;max-width:550px}
+.search input{width:100%;padding:17px;border-radius:12px;border:1px solid #465075;background:#171f36;color:white;font-size:16px}
+section{padding:35px 7%}
+section h2{margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.card{background:#151e34;border:1px solid #293654;border-radius:15px;padding:25px;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#9999ff}
+.card h3{margin-bottom:10px;color:#aaaaff}
+.card p{color:#b9c1d6;font-size:14px;line-height:1.6}
+footer{text-align:center;padding:35px;color:#9ca6bd;border-top:1px solid #293654;margin-top:45px}
+@media(max-width:600px){
+.hero h1{font-size:34px}
+nav a{margin-left:8px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ORYVIANAM</div>
+<nav>
+<a href="#">Home</a>
+<a href="#tools">Tools</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>All Your Tools, <span>One Place.</span></h1>
+<p>Discover smart, simple and free online tools.<br>
+Everything you need, all in one platform.</p>
+<div class="search">
+<input type="search" id="search" placeholder="Search your favourite tools...">
+</div>
+</div>
+
+<section id="tools">
+<h2>Explore Our Tools</h2>
+<div class="grid" id="toolGrid">
+<div class="card"><h3>PDF Tools</h3><p>Manage and convert PDF files.</p></div>
+<div class="card"><h3>Image Tools</h3><p>Edit, resize and convert images.</p></div>
+<div class="card"><h3>Text Tools</h3><p>Useful text editing utilities.</p></div>
+<div class="card"><h3>QR Tools</h3><p>Create QR codes easily.</p></div>
+<div class="card"><h3>Developer Tools</h3><p>Helpful coding utilities.</p></div>
+<div class="card"><h3>Calculators</h3><p>Simple everyday calculations.</p></div>
+<div class="card"><h3>SEO Tools</h3><p>Useful website optimization tools.</p></div>
+<div class="card"><h3>Converters</h3><p>Convert different file formats.</p></div>
+</div>
+</section>
+
+<section id="about">
+<h2>About Oryvianam</h2>
+<p style="color:#b9c1d6;line-height:1.8">
+Oryvianam is an all-in-one online tools platform
+designed to make everyday digital tasks easier.
+</p>
+</section>
+
+<footer>
+<p>© 2026 Oryvianam. All Rights Reserved.</p>
+<p style="margin-top:10px">Tools for Everyone.</p>
+</footer>
+
+<script>
+const search=document.getElementById('search');
+search.addEventListener('input',()=>{
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.innerText.toLowerCase()
+.includes(search.value.toLowerCase())?'':'none';
+});
+});
+</script>
+</body>
+</html>
