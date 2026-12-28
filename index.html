@@ -140,6 +140,18 @@ designed to make your everyday work easier.</p>
 <h3>Reverse Text</h3>
 <p>Reverse your text with a single click.</p>
 <button onclick="choose('reverse')">Open Tool →</button>
+</div><div class="card" data-name="sentence case">
+  <div class="icon">Aa</div>
+  <h3>Sentence Case</h3>
+  <p>Convert text into sentence case.</p>
+  <button onclick="choose('sentence')">Open Tool</button>
+</div>
+
+<div class="card" data-name="remove line breaks">
+  <div class="icon">↵</div>
+  <h3>Line Break Remover</h3>
+  <p>Remove unwanted line breaks from text.</p>
+  <button onclick="choose('lines')">Open Tool</button>
 </div>
 </div>
 </section>
@@ -206,46 +218,76 @@ ORYVIANAM <span>✦</span>
 <p>© 2026 Oryvianam. All rights reserved.</p>
 </footer>
 
+
 <script>
-const input=document.getElementById('input');
+const input = document.getElementById('input');
 
-function updateCount(){
-let t=input.value;
-let words=t.trim()?t.trim().split(/\s+/).length:0;
-document.getElementById('count').textContent=
-'Words: '+words+' | Characters: '+t.length;
-}
-input.addEventListener('input',updateCount);
-
-function apply(type){
-let t=input.value;
-if(type==='upper')input.value=t.toUpperCase();
-if(type==='lower')input.value=t.toLowerCase();
-if(type==='title')input.value=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
-if(type==='spaces')input.value=t.trim().replace(/\s+/g,' ');
-if(type==='reverse')input.value=[...t].reverse().join('');
-updateCount();
+function updateCount() {
+  let t = input.value;
+  let words = t.trim() ? t.trim().split(/\s+/).length : 0;
+  document.getElementById('count').textContent =
+    'Words: ' + words + ' | Characters: ' + t.length;
 }
 
-function choose(type){
-document.getElementById('workspace').scrollIntoView({behavior:'smooth'});
-if(type==='count')updateCount();
-else apply(type);
+input.addEventListener('input', updateCount);
+
+function apply(type) {
+  let t = input.value;
+
+  if (type === 'upper')
+    input.value = t.toUpperCase();
+
+  if (type === 'lower')
+    input.value = t.toLowerCase();
+
+  if (type === 'title')
+    input.value = t.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+
+  if (type === 'spaces')
+    input.value = t.trim().replace(/\s+/g, ' ');
+
+  if (type === 'reverse')
+    input.value = [...t].reverse().join('');
+
+  if (type === 'sentence')
+    input.value = t.toLowerCase().replace(/(^\s*|[.!?]\s+)([a-z])/g,
+      (match, space, letter) => space + letter.toUpperCase());
+
+  if (type === 'lines')
+    input.value = t.replace(/\s*\n\s*/g, ' ').trim();
+
+  updateCount();
 }
 
-function filterTools(){
-  let q=document.getElementById('search').value.toLowerCase().trim();
+function choose(type) {
+  document.getElementById('workspace').scrollIntoView({
+    behavior: 'smooth'
+  });
 
-  let book=document.getElementById('my-book');
-  if(book){
-    book.style.display=(!q || book.innerText.toLowerCase().includes(q))?'block':'none';
+  if (type === 'count')
+    updateCount();
+  else
+    apply(type);
+}
+
+function filterTools() {
+  let q = document.getElementById('search').value.toLowerCase().trim();
+
+  let book = document.getElementById('my-book');
+
+  if (book) {
+    book.style.display =
+      (!q || book.innerText.toLowerCase().includes(q)) ? 'block' : 'none';
   }
 
-  document.querySelectorAll('.card').forEach(card=>{
-    let name=(card.dataset.name || '').toLowerCase();
-    card.style.display=(!q || name.includes(q))?'block':'none';
+  document.querySelectorAll('.card').forEach(card => {
+    let name = (card.dataset.name || '').toLowerCase();
+    card.style.display = (!q || name.includes(q)) ? 'block' : 'none';
   });
 }
+
+updateCount();
 </script>
+
 </body>
 </html>
