@@ -1,293 +1,145 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oryvianam | Smart Online Tools</title>
-<meta name="description" content="Oryvianam - Simple, free and smart online tools.">
-
+<meta name="description" content="Free PDF, image, text, calculator, QR, SEO, developer and education tools, and the home of The Tales of Love by Vicky Singh Rajput.">
+<meta name="theme-color" content="#1a0b33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%231a0b33'/%3E%3Ccircle cx='24' cy='24' r='14' fill='none' stroke='%23e3bd72' stroke-width='3'/%3E%3Cpath d='M24 14l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23e3bd72'/%3E%3C/svg%3E">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--purple:#5725a5;--dark:#29134c;--gold:#c9a45c}
-body{font-family:Arial,sans-serif;background:#fff;color:#211a2b}
-header{height:75px;padding:0 7%;display:flex;align-items:center;
-justify-content:space-between;border-bottom:1px solid #eee}
-.logo{display:flex;align-items:center;gap:11px;font-size:21px;
-font-weight:800;letter-spacing:2px;color:var(--dark)}
-.symbol{width:43px;height:43px;border:2px solid var(--gold);
-border-radius:13px;display:grid;place-items:center;color:var(--purple);
-font-size:26px}
-nav a{margin-left:25px;text-decoration:none;color:#51465e;font-size:14px}
-.hero{text-align:center;padding:85px 20px 55px;
-background:linear-gradient(135deg,#fff,#f7f2ff)}
-.tag{display:inline-block;border:1px solid #dfd0f4;color:var(--purple);
-padding:8px 17px;border-radius:30px;font-size:12px;letter-spacing:1px}
-h1{font-size:clamp(35px,6vw,58px);margin:24px 0 15px;
-color:var(--dark);line-height:1.15}
-h1 span{color:var(--purple)}
-.hero p{color:#777;line-height:1.8;font-size:15px}
-.search{max-width:570px;margin:30px auto 0;display:flex;
-background:white;border:1px solid #e4d9ef;border-radius:12px;
-padding:6px;box-shadow:0 8px 30px #32135c12}
-.search input{flex:1;min-width:0;border:0;outline:0;
-padding:13px;font-size:15px}
-.search button,.action{background:var(--purple);color:white;
-border:0;border-radius:8px;padding:13px 20px;cursor:pointer}
-section{padding:55px 7%}
-.heading{text-align:center;margin-bottom:32px}
-.heading h2{font-size:29px;color:var(--dark)}
-.heading p{color:#888;margin-top:10px;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:18px}
-.card{padding:25px;border:1px solid #eee;border-radius:13px;
-transition:.25s;background:white}
-.card:hover{border-color:var(--gold);transform:translateY(-4px);
-box-shadow:0 12px 30px #29134c0d}
-.icon{width:43px;height:43px;border-radius:11px;
-background:#f3edfc;color:var(--purple);display:grid;
-place-items:center;font-size:21px;margin-bottom:17px}
-.card h3{font-size:17px;color:var(--dark);margin-bottom:9px}
-.card p{font-size:13px;color:#888;line-height:1.6;margin-bottom:17px}
-.card button{background:white;color:var(--purple);
-border:1px solid #d8c7ed;padding:9px 14px;
-border-radius:7px;cursor:pointer}
-.workspace{background:#faf8fd;border-radius:16px;
-border:1px solid #eee;padding:25px;max-width:750px;margin:auto}
-textarea{width:100%;height:150px;padding:15px;border:1px solid #ddd;
-border-radius:9px;font:15px Arial;resize:vertical;outline-color:var(--purple)}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
-.action{font-size:12px;padding:11px 14px}
-.count{font-size:13px;color:#777}
-footer{background:var(--dark);color:white;text-align:center;
-padding:32px 15px;font-size:13px;line-height:2}
-footer span{color:var(--gold)}
-@media(max-width:600px){
-header{padding:0 5%}nav a{margin-left:10px;font-size:12px}
-section{padding:42px 5%}.hero{padding-top:65px}
-}
+@font-face{font-family:Marcellus;src:url(/assets/fonts/marcellus-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(/assets/fonts/figtree-latin-ext-wght-normal.woff2) format('woff2');font-display:swap;unicode-range:U+100-2AF,U+1E00-1EFF,U+20B9}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(/assets/fonts/figtree-latin-wght-normal.woff2) format('woff2');font-display:swap;unicode-range:U+20-FF,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+*{margin:0;padding:0;box-sizing:border-box}[hidden]{display:none!important}
+:root{--night:#1a0b33;--royal:#4b2391;--gold:#e3bd72;--bronze:#80591a;--ink:#271a3a;--soft:#635873;--line:#dfd6ea;--mist:#f7f4fb}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font:16px/1.6 Figtree,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3.big{font-family:Marcellus,serif;font-weight:400;line-height:1.12;color:var(--night)}
+h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:14px}a{color:var(--royal)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #a9772a;outline-offset:2px}
+.wrap{width:min(1160px,100% - 40px);margin:auto}
+header{background:var(--night);position:sticky;top:0;z-index:5;border-bottom:1px solid #e3bd7255}
+header .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 20px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:11px;font:22px Marcellus,serif;letter-spacing:.12em;color:#fff;text-decoration:none}.logo svg{width:38px}
+nav{display:flex;flex-wrap:wrap}nav a{color:#e9e0f5;text-decoration:none;padding:9px 12px}nav a:hover{color:var(--gold)}
+.menu{display:none;background:none;border:1px solid var(--gold);border-radius:6px;color:#fff;padding:7px 14px}
+.hero{background:radial-gradient(circle at 80% 30%,#5b2ca8,transparent 48%),var(--night);color:#e9e0f5}
+.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:center;padding:80px 0}
+h1{font-size:clamp(2.5rem,6vw,4.6rem);color:#fff;margin-bottom:20px}h1 span{color:var(--gold)}
+.hero p{max-width:33em;font-size:1.1rem}
+.search{display:flex;background:#fff;border-radius:10px;padding:6px;margin-top:30px;border:2px solid var(--gold)}
+.search input{flex:1;min-width:0;border:0;padding:11px 14px;color:var(--ink);background:none}
+.cover{display:block;width:100%;height:auto;border-radius:4px 10px 10px 4px;box-shadow:0 26px 60px #0a031acc}
+.hero .cover{max-width:300px;margin:auto;transform:rotate(3deg)}
+section{padding:84px 0}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.cats button{background:#fff;border:1px solid var(--line);border-radius:7px;padding:9px 16px}.cats [aria-pressed=true]{background:var(--royal);color:#fff;border-color:var(--royal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 28px}
+.grid a{display:block;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--soft);font-size:.94rem}
+.grid b{display:block;font-size:1.06rem;color:var(--night)}.grid a:hover b{color:var(--bronze)}
+#tool{background:var(--mist);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:10px;padding:clamp(18px,4vw,40px);margin:26px 0 44px}
+#tool>h3{font-size:2rem}#tool>p{color:var(--soft);margin-bottom:22px}
+.btn{display:inline-block;border-radius:7px;padding:10px 18px;font-weight:600;text-decoration:none;border:1px solid var(--royal)}
+.primary{background:var(--royal);color:#fff}.quiet{background:#fff;color:var(--royal)}.gold{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.split,.pair,.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}.split,.pair{gap:28px}.split>*,.pair>*,.field{min-width:0}.fields{align-content:start;margin:16px 0}.wide{grid-column:1/-1}.two .field{grid-column:auto}
+.field label{display:block;font-weight:600;margin-bottom:5px}.field small,.fine{color:var(--soft);font-size:.86rem}
+.field.check label{display:inline;margin-left:8px}
+#tool input:not([type=checkbox],[type=file],[type=range],[type=color]),#tool select,#tool textarea{width:100%;background:#fff;border:1px solid #a698ba;border-radius:7px;padding:10px 12px}
+textarea{resize:vertical}.mono,.code{font-family:ui-monospace,monospace;font-size:.9rem}
+.result{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px;margin:16px 0;align-self:start}.empty{color:var(--soft)}
+.rows>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:9px 0;border-bottom:1px solid var(--line)}.rows dd{font-weight:600;overflow-wrap:anywhere}.rows .lead{display:block}.lead dd{font:1.9rem Marcellus,serif;color:var(--royal)}
+.msg{color:#9b1c31;font-weight:600}.code{display:block;background:var(--night);color:#f3ecfb;padding:14px;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}.big.code{font-size:1.25rem}
+.drop{display:grid;place-items:center;text-align:center;border:2px dashed #a698ba;border-radius:9px;padding:36px 16px;background:#fff;cursor:pointer}.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop:focus-within,.over{border-color:var(--royal);background:#eee6fa}
+.files{list-style:none}.files li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.fname{flex:1;min-width:0;overflow-wrap:anywhere}.files li>button:not(.btn),.sheet-row button{background:none;border:0;padding:8px}
+.keys{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.keys button{padding:10px 2px;background:#fff;border:1px solid var(--line);border-radius:6px}
+.sheet-row{display:grid;grid-template-columns:2fr 1fr 1fr 36px;gap:7px;margin-bottom:8px}
+.timer{text-align:center}.timer .actions{justify-content:center}.timer-face{font:clamp(4rem,15vw,7rem)/1.1 Marcellus,serif;color:var(--royal)}
+.typing{font-size:1.2rem;margin-bottom:14px}.good{color:#1c6b43}.bad{background:#f6c9d0}.next{border-bottom:3px solid var(--bronze)}
+.diff{white-space:pre-wrap;overflow-wrap:anywhere;font-family:monospace}.add{background:#d9f2e3}.del{background:#fadde1}
+.times{list-style:none;columns:2}.swatch{height:80px;border-radius:7px;border:1px solid var(--line)}.serp b{display:block;color:#1a0dab;font-size:1.2rem}
+.crop{display:block;max-width:100%;height:auto;margin:16px auto;touch-action:none}.qr-out canvas{width:min(100%,280px);height:auto;display:block;margin:auto}
+#my-book{background:var(--night);color:#e9e0f5}#my-book .wrap{display:grid;grid-template-columns:minmax(0,430px) 1fr;gap:70px;align-items:center}#my-book h2{color:#fff}
+#my-book p{margin-bottom:16px;max-width:36em}.by{color:var(--gold);font-size:1.15rem}
+.duo{display:grid;grid-template-columns:1fr 1.5fr;gap:60px}.duo p{margin-bottom:14px;max-width:40em}
+#contact{background:var(--mist)}footer{background:var(--night);color:#d5c8e6;padding:34px 0}footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+@media(max-width:800px){.hero .wrap,#my-book .wrap,.duo{grid-template-columns:minmax(0,1fr);gap:36px}.hero .wrap{padding:52px 0}.hero .cover{max-width:210px}section{padding:56px 0}.split,.pair{grid-template-columns:minmax(0,1fr)}.menu{display:block}nav{display:none;width:100%;padding-top:8px}nav.open{display:grid}}
+@media(max-width:480px){.fields{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body>:not(main),main>:not(#tools),.cats,.grid,.actions{display:none!important}}
 </style>
 </head>
-
 <body>
-<header>
-<div class="logo"><div class="symbol">O</div> ORYVIANAM</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#tools">Tools</a>
-<a href="#about">About</a>
-</nav>
-</header>
+<header><div class="wrap">
+<a class="logo" href="#home"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#e3bd72" stroke-width="2.5"/><path d="M24 9l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#e3bd72"/></svg>ORYVIANAM</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav"><a href="#home">Home</a><a href="#tools">Tools</a><a href="#my-book">My Book</a><a href="#founder">Founder</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main>
+<div class="hero" id="home"><div class="wrap"><div>
+<h1>Everything you need, <span>all in one place.</span></h1>
+<p>Free tools for documents, photos, writing, money and study. Your files are processed in your browser and are not uploaded.</p>
+<form class="search" id="find" role="search"><input id="search" type="search" aria-label="Search tools" placeholder="Try “photo under 100 KB”"><button class="btn primary">Search</button></form>
+</div><a href="#my-book"><img class="cover" src="/assets/img/tales-of-love-cover-520.webp" width="520" height="669" alt="Cover of The Tales of Love by Vicky Singh Rajput"></a></div></div>
 
-<div class="hero" id="home">
-<div class="tag">✦ SMART TOOLS. SIMPLE SOLUTIONS.</div>
-<h1>Everything You Need,<br><span>All in One Place.</span></h1>
-<p>Discover simple, smart and free online tools<br>
-designed to make your everyday work easier.</p>
-<div class="search">
-  
-<input id="search" placeholder="Search your favourite tool...">
-<button onclick="filterTools()">Search</button>
-</div>
-</div>
-<section id="founder">
-  <div class="heading">
-    <h2>About the Founder</h2>
-    <h3>Vicky Singh Rajput</h3>
-    <p>Founder of Oryvianam</p>
-    <p>Student from Kanpur, Uttar Pradesh</p>
-  </div>
-</section>
-<section id="tools">
-<div class="heading">
-<h2>Explore Our Tools</h2>
-<p>Powerful utilities for your everyday needs.</p>
-</div>
+<section id="tools"><div class="wrap">
+<h2>All-in-one tools</h2><p id="found" aria-live="polite">Choose a category, or search above.</p>
+<div class="cats" id="cats"></div>
+<div id="tool" tabindex="-1" hidden></div>
+<div class="grid" id="grid"></div>
+<noscript>These tools need JavaScript.</noscript>
+</div></section>
 
-<div class="grid" id="grid">
-<div class="card" data-name="word counter">
-<div class="icon">Aa</div>
-<h3>Word Counter</h3>
-<p>Count words and characters in your text.</p>
-<button onclick="choose('count')">Open Tool →</button>
-</div>
-<div class="card" data-name="uppercase text">
-<div class="icon">A</div>
-<h3>Uppercase Converter</h3>
-<p>Convert your text into uppercase letters.</p>
-<button onclick="choose('upper')">Open Tool →</button>
-</div>
-<div class="card" data-name="lowercase text">
-<div class="icon">a</div>
-<h3>Lowercase Converter</h3>
-<p>Convert your text into lowercase letters.</p>
-<button onclick="choose('lower')">Open Tool →</button>
-</div>
-<div class="card" data-name="title case">
-<div class="icon">Tt</div>
-<h3>Title Case Converter</h3>
-<p>Make the first letter of each word capital.</p>
-<button onclick="choose('title')">Open Tool →</button>
-</div>
-<div class="card" data-name="remove extra spaces">
-<div class="icon">↔</div>
-<h3>Space Remover</h3>
-<p>Remove unnecessary spaces from your text.</p>
-<button onclick="choose('spaces')">Open Tool →</button>
-</div>
-<div class="card" data-name="reverse text">
-<div class="icon">↩</div>
-<h3>Reverse Text</h3>
-<p>Reverse your text with a single click.</p>
-<button onclick="choose('reverse')">Open Tool →</button>
-</div><div class="card" data-name="sentence case">
-  <div class="icon">Aa</div>
-  <h3>Sentence Case</h3>
-  <p>Convert text into sentence case.</p>
-  <button onclick="choose('sentence')">Open Tool</button>
-</div>
+<section id="my-book"><div class="wrap">
+<img class="cover" src="/assets/img/tales-of-love-cover.webp" width="900" height="1157" loading="lazy" alt="The Tales of Love: a young man looks towards a city at dusk, with a woman in silhouette behind him">
+<div><h2>The Tales of Love</h2><p class="by">By Vicky Singh Rajput</p><p>A story of unspoken feelings.</p>
+<p>A boy from a small village sees a girl he never knew, and never forgets her. From a wedding hall in Ballia to the new streets of Kanpur, this is a tale of love, longing and unanswered questions.</p>
+<p>Paperback, 53 pages, in English.</p>
+<a class="btn gold" href="https://store.pothi.com/book/vicky-singh-rajput-the-tales-love/">View my book on Pothi</a></div>
+</div></section>
 
-<div class="card" data-name="remove line breaks">
-  <div class="icon">↵</div>
-  <h3>Line Break Remover</h3>
-  <p>Remove unwanted line breaks from text.</p>
-  <button onclick="choose('lines')">Open Tool</button>
-</div>
-</div>
-</section>
+<section id="founder"><div class="wrap duo"><h2>Vicky Singh Rajput</h2><div>
+<p><strong>Founder of Oryvianam and author of The Tales of Love</strong></p>
+<p>Vicky Singh Rajput is a storyteller from Nagra, Ballia, and a student in Kanpur, Uttar Pradesh.</p>
+<p>The Tales of Love moves between those same two places. Oryvianam brings Vicky’s book together with free tools for everyday work.</p></div></div>
+<div class="wrap duo" id="about" style="margin-top:56px"><h2>About Oryvianam</h2><p>A simple destination for smart digital tools. Our goal is to make everyday online tasks easier.</p></div></section>
 
-<section id="workspace">
-<div class="heading">
-<h2>Text Workspace</h2>
-<p>Choose a tool and transform your text instantly.</p>
-</div>
-<div class="workspace">
-<textarea id="input" placeholder="Type or paste your text here..."></textarea>
-<div class="actions">
-<button class="action" onclick="apply('upper')">UPPERCASE</button>
-<button class="action" onclick="apply('lower')">lowercase</button>
-<button class="action" onclick="apply('title')">Title Case</button>
-<button class="action" onclick="apply('spaces')">Remove Spaces</button>
-<button class="action" onclick="apply('reverse')">Reverse</button>
-<button class="action" onclick="apply('count')">Count</button>
-</div>
-<p class="count" id="count">Words: 0 | Characters: 0</p>
-</div>
-</section>
-<section id="my-book">
-  <div class="heading">
-    <h2>My Published Book</h2>
-    <h3>The Tales of Love</h3>
-    <p>By Vicky Singh Rajput</p>
-    <p>A Story of Unspoken Feelings</p>
-    <p>Read about my book and discover a story of unspoken feelings.</p>
-    <a href="https://store.pothi.com/book/vicky-singh-rajput-the-tales-love/">View My Book</a>
-  </div>
-</section>
-<section id="about">
-<div class="heading">
-<h2>About Oryvianam</h2>
-<p>A simple destination for smart digital tools.<br>
-Our goal is to make everyday online tasks easier.</p>
-</div>
-</section>
-
-
-
-<section id="contact">
-  <div class="heading">
-    <h2>Contact Us</h2>
-    <p>Have a question or suggestion? Contact us by email.</p>
-    <p>Email: <a href="mailto:satyendra767393@gmail.com">satyendra767393@gmail.com</a></p>
-  </div>
-</section>
-
-<section id="privacy">
-  <div class="heading">
-    <h2>Privacy Policy</h2>
-    <p>Your privacy matters to us. Please avoid entering sensitive personal information into online tools.</p>
-    <p>For privacy-related questions, contact us by email.</p>
-  </div>
-</section>
-
-<footer>
-<div class="logo" style="justify-content:center;color:white">
-ORYVIANAM <span>✦</span>
-</div>
-<p>Smart Tools. Simple Solutions.</p>
-<p>© 2026 Oryvianam. All rights reserved.</p>
-</footer>
-
-
-<script>
-const input = document.getElementById('input');
-
-function updateCount() {
-  let t = input.value;
-  let words = t.trim() ? t.trim().split(/\s+/).length : 0;
-  document.getElementById('count').textContent =
-    'Words: ' + words + ' | Characters: ' + t.length;
+<section id="contact"><div class="wrap duo"><h2>Contact us</h2><div><p>Have a question or suggestion? Write to us by email.</p><a class="btn primary" href="mailto:satyendra767393@gmail.com">satyendra767393@gmail.com</a></div></div></section>
+<section id="privacy"><div class="wrap duo"><h2>Privacy policy</h2><div><p>The tools work inside your browser, and your files and text are not sent to us. Some text-to-speech voices are provided online by your browser’s maker.</p><p>For privacy questions, contact us by email.</p></div></div></section>
+</main>
+<footer><div class="wrap"><span class="logo">ORYVIANAM</span><span>Smart tools. Simple solutions.</span><span>© 2026 Oryvianam. All rights reserved.</span></div></footer>
+<script type="module">
+import { CATEGORIES, TOOLS, searchTools } from '/assets/js/catalog.js';
+import { h, message } from '/assets/js/ui.js';
+const $ = id => document.getElementById(id), nav = $('nav'), menu = document.querySelector('.menu');
+let cat = '';
+const setMenu = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
+menu.onclick = () => setMenu(!nav.classList.contains('open'));
+nav.onclick = () => setMenu(false);
+function list() {
+  const q = $('search').value.trim(), all = q ? searchTools(q) : TOOLS, show = cat ? all.filter(t => t.cat === cat) : all;
+  $('grid').replaceChildren(...show.map(t => h('a', { href: '#tool/' + t.slug }, h('b', {}, t.name), t.desc)));
+  $('found').textContent = show.length ? `${show.length} tool${show.length === 1 ? '' : 's'}${q ? ` for “${q}”` : ''}` : 'No tool matches that. Try a shorter word.';
+  for (const b of $('cats').children) b.setAttribute('aria-pressed', b.dataset.id === cat);
 }
-
-input.addEventListener('input', updateCount);
-
-function apply(type) {
-  let t = input.value;
-
-  if (type === 'upper')
-    input.value = t.toUpperCase();
-
-  if (type === 'lower')
-    input.value = t.toLowerCase();
-
-  if (type === 'title')
-    input.value = t.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
-
-  if (type === 'spaces')
-    input.value = t.trim().replace(/\s+/g, ' ');
-
-  if (type === 'reverse')
-    input.value = [...t].reverse().join('');
-
-  if (type === 'sentence')
-    input.value = t.toLowerCase().replace(/(^\s*|[.!?]\s+)([a-z])/g,
-      (match, space, letter) => space + letter.toUpperCase());
-
-  if (type === 'lines')
-    input.value = t.replace(/\s*\n\s*/g, ' ').trim();
-
-  updateCount();
+$('cats').append(...[{ id: '', name: 'All' }, ...CATEGORIES].map(c => h('button', { type: 'button', 'data-id': c.id, onclick: () => { cat = c.id; list(); } }, c.name)));
+$('search').oninput = () => { cat = ''; list(); };
+$('find').onsubmit = e => { e.preventDefault(); list(); $('tools').scrollIntoView(); };
+let turn = 0;
+async function open() {
+  if (!location.hash.startsWith('#tool/')) return;
+  const my = ++turn, t = TOOLS.find(x => x.slug === location.hash.slice(6)), box = $('tool');
+  dispatchEvent(new Event('pagehide')); // stops camera, speech and timers from the previous tool
+  if (!t) { box.hidden = true; return; }
+  const root = h('div');
+  box.replaceChildren(h('h3', { class: 'big' }, t.name), h('p', {}, t.desc), root); box.hidden = false;
+  try { const m = await import(`/assets/js/tools/${t.cat}.js`); if (my !== turn) return; m.tools[t.slug](root); }
+  catch (e) { console.error(e); root.replaceChildren(message('This tool did not load. Refresh the page and try again.')); }
+  box.focus({ preventScroll: true }); box.scrollIntoView();
 }
-
-function choose(type) {
-  document.getElementById('workspace').scrollIntoView({
-    behavior: 'smooth'
-  });
-
-  if (type === 'count')
-    updateCount();
-  else
-    apply(type);
-}
-
-function filterTools() {
-  let q = document.getElementById('search').value.toLowerCase().trim();
-
-  let book = document.getElementById('my-book');
-
-  if (book) {
-    book.style.display =
-      (!q || book.innerText.toLowerCase().includes(q)) ? 'block' : 'none';
-  }
-
-  document.querySelectorAll('.card').forEach(card => {
-    let name = (card.dataset.name || '').toLowerCase();
-    card.style.display = (!q || name.includes(q)) ? 'block' : 'none';
-  });
-}
-
-updateCount();
+addEventListener('hashchange', open); list(); open();
 </script>
-
 </body>
 </html>
